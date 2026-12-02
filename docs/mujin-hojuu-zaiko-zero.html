@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブログの記事補充を無人にしても在庫は0本に。自動更新が3回空振りした日付の表</title>
+<meta name="description" content="記事の補充を Claude Code の定期実行に任せて4週間。11月16日に在庫が0本になり、19日に出た1本のあと、23日・26日・30日の公開は空振りしました。出た本数と入った本数を日付ごとに並べた表と、在庫0のまま回ると何が変わるかを書きます。">
+<link rel="canonical" href="https://tsumika.net/mujin-hojuu-zaiko-zero.html">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="alternate" type="application/rss+xml" href="./feed.xml">
+<meta name="google-site-verification" content="ybmmLUp1AaJnhNIJNBfS7Xn7m5g3ztS8gtOPkI4Inzg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ブログの記事補充を無人にしても在庫は0本に。自動更新が3回空振りした日付の表">
+<meta property="og:description" content="記事の補充を Claude Code の定期実行に任せて4週間。11月16日に在庫が0本になり、19日に出た1本のあと、23日・26日・30日の公開は空振りしました。出た本数と入った本数を日付ごとに並べた表と、在庫0のまま回ると何が変わるかを書きます。">
+<meta property="og:url" content="https://tsumika.net/mujin-hojuu-zaiko-zero.html">
+<meta property="og:site_name" content="AI自動化で稼ぐラボ">
+<meta property="og:image" content="https://tsumika.net/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブログの記事補充を無人にしても在庫は0本に。自動更新が3回空振りした日付の表", "description": "記事の補充を Claude Code の定期実行に任せて4週間。11月16日に在庫が0本になり、19日に出た1本のあと、23日・26日・30日の公開は空振りしました。出た本数と入った本数を日付ごとに並べた表と、在庫0のまま回ると何が変わるかを書きます。", "url": "https://tsumika.net/mujin-hojuu-zaiko-zero.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-12-03", "dateModified": "2026-12-03"}</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="./index.html">AI自動化で稼ぐラボ</a>
+  <p class="tagline">Claude CodeでブログとAI自動化を実際に運用している記録</p>
+</header>
+<main>
+<time>2026-12-03</time>
+<h1>ブログの記事補充を無人にしても在庫は0本に。自動更新が3回空振りした日付の表</h1>
+<p class="byline">執筆： <a href="./about.html">hybs02</a></p>
+<div class="tags"><a class="tag" href="./tag-実体験.html">実体験</a><a class="tag" href="./tag-ブログ運営.html">ブログ運営</a><a class="tag" href="./tag-自動化.html">自動化</a><a class="tag" href="./tag-claude-code.html">Claude Code</a></div>
+
+<p>自動公開は毎回正常に終わっているのに、記事が1本も出ない日が3回続きました。</p>
+<p>11月16日、このブログの公開待ちの在庫が、補充を無人にしてから初めて0本になりました。18日に定期実行が1本足しましたが、それも翌19日の朝に出て、また0本です。そのあとの23日の月曜、26日の木曜、30日の月曜が、記事の出ない3回です。公開の記録の最後の4行はこうです。</p>
+<pre><code>
+[2026-11-19 07:00:09] 完了。残り在庫 0 本
+[2026-11-23 07:00:01] BACKLOG_EMPTY: scheduled/ に記事がありません。補充が必要です。
+[2026-11-26 07:00:02] BACKLOG_EMPTY: scheduled/ に記事がありません。補充が必要です。
+[2026-11-30 07:00:00] BACKLOG_EMPTY: scheduled/ に記事がありません。補充が必要です。
+</code></pre>
+<p>記事の補充は、11月4日から Claude Code の定期実行に任せています。水曜と土曜に Claude Code が自分でブログを点検し、在庫が4本未満なら書いて足す作りです（仕組みは <a href="./hojuu-mujin-ka.html">補充を無人にした記事</a> に書きました）。その記事の最後に、穴の1つとして「在庫の数が増えない」と書いていました。4週間で、その穴が本当に0本まで行き、公開が3回空きました。</p>
+<p>この記事では、出た本数と入った本数を日付ごとに並べて、どこで減ったかを確かめます。そのうえで、在庫0のまま回ると何が変わるかを書きます。</p>
+<h2>出た本数と入った本数を並べる</h2>
+<p>数字は、公開の記録（publish.log）と、ブログのソースの変更の記録（git）と、定期実行の実行履歴から拾いました。在庫は「推敲済みで、自動公開に乗る本数」です。</p>
+<div class="table-wrap"><table><thead><tr><th>日付</th><th>できごと</th><th>在庫</th></tr></thead><tbody><tr><td>11月1日</td><td>88日止まった後の補充を終えた時点</td><td>3本</td></tr><tr><td>11月2日（月）</td><td>1本公開</td><td>2本</td></tr><tr><td>11月4日（水）</td><td>定期実行が1本足した</td><td>3本</td></tr><tr><td>11月5日（木）</td><td>1本公開。同じ日に、私が頼んで1本足した</td><td>3本</td></tr><tr><td>11月7日（土）</td><td>定期実行が1本足した</td><td>4本</td></tr><tr><td>11月9日（月）</td><td>1本公開</td><td>3本</td></tr><tr><td>11月11日（水）</td><td>定期実行が1本書いたが、関門で止まって下書きに残った</td><td>3本</td></tr><tr><td>11月12日（木）</td><td>1本公開</td><td>2本</td></tr><tr><td>11月14日（土）</td><td>定期実行が11日の下書きを直して足した。同じ日の夜、私が2本を在庫から外した</td><td>1本</td></tr><tr><td>11月16日（月）</td><td>1本公開</td><td>0本</td></tr><tr><td>11月18日（水）</td><td>定期実行が1本足した</td><td>1本</td></tr><tr><td>11月19日（木）</td><td>1本公開</td><td>0本</td></tr><tr><td>11月21日（土）</td><td>定期実行がこの記事を書いたが、関門で止まって下書きに残った</td><td>0本</td></tr><tr><td>11月23日（月）</td><td>公開の日。出す記事が無く空振り</td><td>0本</td></tr><tr><td>11月25日（水）</td><td>定期実行が動かなかった</td><td>0本</td></tr><tr><td>11月26日（木）</td><td>公開の日。空振り</td><td>0本</td></tr><tr><td>11月28日（土）</td><td>定期実行がこの記事を直したが、また関門で止まった</td><td>0本</td></tr><tr><td>11月30日（月）</td><td>公開の日。空振り</td><td>0本</td></tr><tr><td>12月2日（水）</td><td>定期実行がこの記事を直して関門に通し、足した</td><td>1本</td></tr></tbody></table></div>
+<p>11月2日から19日までに出たのは6本です。入ったのは5本で、定期実行が4本、私が頼んだのが1本でした。外したのが2本です。3本から始めて、3＋5−6−2で0本になります。そのあとの3回の定期実行（21日・25日・28日）では、1本も入っていません。</p>
+<h2>減った理由は3つ</h2>
+<p>1つ目は、補充が公開の速さに追いつかないことです。11月21日の回までは、1回に書くのは1本までと決めていました。全部の回が1本ずつ入れても、公開と同じ週2本にしかなりません。実際は、11月18日までに定期実行は5回動いて、入れたのは4本でした。11月11日のように関門で止まる回があれば、その分だけ減ります。</p>
+<p>2つ目は、私が外した2本です。どちらも記事の出来とは別の理由で、公開の前に外しています。<a href="./hojuu-mujin-ka.html">補充を無人にした記事</a> の表で、11月7日の回に在庫へ入れた記事も、外した2本のうちの1本です。外した記事は下書きの別の場所に移していて、定期実行はそれを在庫に戻しません。題材にもしません。</p>
+<p>数字の上で起きたのは、3本あった在庫がその夜のうちに1本になったことです。残った1本が16日に出れば0本になり、次の定期実行が1本書けなければ19日は空振りする。外した時点で、そこまで決まっていました。</p>
+<p>3つ目は、定期実行そのものが動かない回があることです。11月25日の回は、始まって2秒で止まっていました。実行履歴に残っていたのは「You&#x27;ve hit your weekly limit」の1行です。Claude の契約の、週あたりの利用上限に当たっていました。ブログの補充は、同じ契約で回しているほかの作業と、この上限を分け合っています。</p>
+<p>1つ目には手を打ちました。11月23日に、1回に書く上限を2本にしています。2本目は1本目が関門を通ってからしか書かないので、質の基準は変えていません。うまく回れば週4本入り、出るのは週2本なので、在庫は戻っていく計算です。ただ、上限を2本にしてからの3回（25日・28日・12月2日）で入ったのは、この記事の1本だけです。12月2日の回は、近い題材で材料がそろうものがほかに無く、2本目を書いていません。3つ目は、上限に当たった週はその回が丸ごと飛ぶ、ということしか分かっていません。</p>
+<h2>在庫0のまま回ると、読む時間が縮む</h2>
+<p>11月16日以降、このブログは在庫0本と1本を行き来しています。水曜か土曜に定期実行が1本書き、それが次の木曜か月曜の朝7時にそのまま出る形です。11月18日の水曜に足した記事は、翌19日の朝に公開されました。</p>
+<p><a href="./hojuu-mujin-ka.html">補充を無人にした記事</a> では、在庫が2〜3本ある時は、在庫に入ってから出るまで「早くて1週間、長いと2週間近く」あると書きました。その間に私が毎回の報告を読めば、関門が見落とした記事を出る前に止められる、という前提でした。定期実行は今は水曜と土曜の午後2時に始まり、午後2時台に書き終えます（11月14日までの回は朝10時台でした）。公開は月曜と木曜の朝7時です。午後2時で数えると、足す前の在庫の本数で、出るまでの時間はこう決まります。</p>
+<div class="table-wrap"><table><thead><tr><th>足す前の在庫</th><th>足した記事が出るまで</th></tr></thead><tbody><tr><td>3本</td><td>約12日</td></tr><tr><td>2本</td><td>約8〜9日</td></tr><tr><td>1本</td><td>約5日</td></tr><tr><td>0本</td><td>約17時間か約41時間</td></tr></tbody></table></div>
+<p>足す前の在庫が1本増えるごとに、出るまでがおよそ半週延びます。0本の時を曜日で分けるとこうです。</p>
+<div class="table-wrap"><table><thead><tr><th>書いた回</th><th>出る日時</th><th>止められる時間</th></tr></thead><tbody><tr><td>水曜</td><td>翌日 木曜 7:00</td><td>1日足らず</td></tr><tr><td>土曜</td><td>2日後 月曜 7:00</td><td>2日足らず</td></tr></tbody></table></div>
+<p>止め方は前と同じで、在庫のファイルから推敲済みの印（reviewed: true）を外せば自動公開に乗りません。ただ、1日足らずのうちに報告を開かなければ、関門が見落とした記事はそのまま出ます。</p>
+<p>もう1つ変わるのは、1回の空振りがそのまま公開の空振りになることです。在庫が3本あれば、定期実行が1回関門で止まっても、1回動かなくても公開は続きます。0本だと、止まった回の次の公開日に出す記事がありません。11月23日・26日・30日は、まさにそれでした。公開の仕組みは「BACKLOG_EMPTY」と記録して正常に終わるので、<a href="./blog-88days-zaiko-gire.html">88日止まった時</a> と同じ止まり方になります。違うのは、今は定期実行が週2回この記録を読み、報告に「空振りする」と書いてくることです。</p>
+<h2>今の在庫と、見ること</h2>
+<p>この記事は、11月21日に書いて関門で止まった下書きです。28日の土曜の回でも、2回目の読みで必須の指摘が残り、在庫に入りませんでした。12月2日の水曜の回が数字を今の値に直して関門に通し、在庫に入れています。足す前の在庫は0本で、この回に入ったのはこの1本です。上の表の0本の行のとおり、翌3日の木曜の朝7時に出ます。在庫に入ってから出るまで、約17時間です。</p>
+<p>この表から、見ておく所はこうです。</p>
+<div class="table-wrap"><table><thead><tr><th>見る所</th><th>中身</th></tr></thead><tbody><tr><td>公開できる在庫の本数</td><td>推敲済みの本数。0本か1本の間は、記事が出る前に報告を読まないと止める機会が無い</td></tr><tr><td>外す時の残り</td><td>記事を外す前に、外した後の本数と、空振りする最初の公開日を確かめる</td></tr><tr><td>定期実行が動いたか</td><td>報告が残っていない回は、書けなかったのではなく動いていないことがある。実行履歴で止まった理由を見る</td></tr></tbody></table></div>
+<p>2つ目は、11月14日の夜の時点で確かめられたことです。管理パネルは前からあり、外した後に一度開けば「在庫が残り1本」と次の自動公開の日時が並んで出ます。16日に出せば0本になると、その場で分かったはずです。</p>
+<p>自動公開の仕組みそのものの作りは <a href="./jido-kokai-unyo.html">自動公開を仕組み化して運用した記録</a> に、在庫が切れて88日止まった時の話は <a href="./blog-88days-zaiko-gire.html">88日止まっていた話</a> に書いています。</p>
+<aside class="cta"><h3>このブログについて</h3><p>当サイトは「AIで自動更新するブログ」を実際に運営しながら、その記録を公開しています。仕組みの全工程は<a href="./ai-blog-build-log.html">構築の全記録</a>に、アクセスや収益の実数は<a href="./report.html">運営記録</a>にまとめています。</p></aside>
+<section class="newsletter">
+<h3>AI自動化の更新をメールで受け取る</h3>
+<p>新しい実体験記事を公開したらお知らせします。配信解除はいつでも。</p>
+<form action="https://buttondown.com/api/emails/embed-subscribe/ver273" method="post" target="_blank">
+<input type="email" name="email" placeholder="you@example.com" required>
+<button type="submit">登録する</button>
+</form></section>
+</main>
+<footer class="site-foot">
+  <nav class="foot-nav"><a href="./about.html">運営者情報</a> · <a href="./privacy.html">プライバシーポリシー</a> · <a href="./report.html">運営記録（アクセス・収益の実数）</a></nav>
+  <p>&copy; 2026 hybs02</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ead1242eae9c4eca99d9a0822bf49563"}'></script>
+</body>
+</html>
