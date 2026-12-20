@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="AI自動化で稼ぐラボ">
 <meta property="og:image" content="https://tsumika.net/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Windowsでブログと副業の道具を自動で回す3つの穴（改行・cp932・Python）", "description": "Windowsで自動更新ブログと副業の道具を回して、実際に止まった起動ファイルの改行コード、日本語が化けたcp932、先に塞いだPythonの呼び方。どれも画面にエラーが出ない穴の、確かめ方と直し方です。", "url": "https://tsumika.net/windows-claude-code-setup.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-08-03", "dateModified": "2026-11-23"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Windowsでブログと副業の道具を自動で回す3つの穴（改行・cp932・Python）", "description": "Windowsで自動更新ブログと副業の道具を回して、実際に止まった起動ファイルの改行コード、日本語が化けたcp932、先に塞いだPythonの呼び方。どれも画面にエラーが出ない穴の、確かめ方と直し方です。", "url": "https://tsumika.net/windows-claude-code-setup.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-08-03", "dateModified": "2026-12-20"}</script>
 
 </head>
 <body>
@@ -26,7 +26,7 @@
   <p class="tagline">Claude CodeでブログとAI自動化を実際に運用している記録</p>
 </header>
 <main>
-<time>2026-08-03</time> <time class="updated" datetime="2026-11-23">更新 2026-11-23</time>
+<time>2026-08-03</time> <time class="updated" datetime="2026-12-20">更新 2026-12-20</time>
 <h1>Windowsでブログと副業の道具を自動で回す3つの穴（改行・cp932・Python）</h1>
 <p class="byline">執筆： <a href="./about.html">hybs02</a></p>
 <div class="tags"><a class="tag" href="./tag-ブログ運営.html">ブログ運営</a><a class="tag" href="./tag-仕組み化.html">仕組み化</a><span class="tag">Windows</span><a class="tag" href="./tag-claude-code.html">Claude Code</a></div>
@@ -56,7 +56,7 @@
 <pre><code>
 === �����f�W�^�����i�J�e�S��� ===
 </code></pre>
-<p>原因は、日本語版のWindowsのPythonが、出力をほかのプログラムやファイルに渡す時、日本語を「cp932」という古い文字コードで書き出すことでした。受け取る側はUTF-8として読むので、噛み合わずに化けます。私のPCは Python 3.14 です。3.15 からは既定がUTF-8になるので（PEP 686）、新しく入れた人は起きないかもしれません。</p>
+<p>原因は、日本語版のWindowsのPythonが、出力をほかのプログラムやファイルに渡す時、日本語を「cp932」という古い文字コードで書き出すことでした。受け取る側はUTF-8として読むので、噛み合わずに化けます。私のPCは Python 3.14 で、定期実行も今は 3.14 で動かしています。3.15 からは既定がUTF-8になる（PEP 686）ので、3.15 以降なら起きないはずです。</p>
 <p>対処は、プログラムの先頭で出力をUTF-8に固定することでした。</p>
 <pre><code>
 import sys
@@ -77,7 +77,7 @@ python -c &quot;import sys; print(sys.executable)&quot;
 <h2>どれも黙って止まる</h2>
 <p>3つとも、原因が分かれば直すのは数分でした。</p>
 <p>困るのは、どれも黙って止まることです。起動ファイルが壊れても、Pythonの呼び方がずれても、画面には何も出ません。自動公開なら「記事が出ていない」、道具なら「出力がおかしい」という結果でしか気づけません。</p>
-<p>41日気づかなかったのはそのせいです。このあと「自分で見に行く」をルールにしましたが守れず、この記事を最後に在庫切れで <a href="./blog-88days-zaiko-gire.html">88日止まりました</a>。いまは Claude Code の定期実行が週2回、最終公開日と在庫を見て、自動公開のタスクが消えていれば登録し直します（<a href="./hojuu-mujin-ka.html">記事の補充を無人にした話</a>）。</p>
+<p>41日気づかなかったのはそのせいです。このあと「自分で見に行く」をルールにしましたが守れず、この記事を最後に在庫切れで <a href="./blog-88days-zaiko-gire.html">88日止まりました</a>。いまは Claude Code の定期実行が週2回、最終公開日と在庫を見て、自動公開のタスクが消えていれば登録し直します（<a href="./hojuu-mujin-ka.html">記事の補充を無人にした話</a>）。それでも11月以降は在庫切れで公開が空振りしています（<a href="./mujin-hojuu-zaiko-zero.html">在庫が0本になった話</a>）。</p>
 <p>自動公開の仕組みそのものは <a href="./jido-kokai-unyo.html">自動公開を仕組み化して運用した記録</a> に書きました。</p>
 <aside class="cta"><h3>このブログについて</h3><p>当サイトは「AIで自動更新するブログ」を実際に運営しながら、その記録を公開しています。仕組みの全工程は<a href="./ai-blog-build-log.html">構築の全記録</a>に、アクセスや収益の実数は<a href="./report.html">運営記録</a>にまとめています。</p></aside>
 <section class="newsletter">

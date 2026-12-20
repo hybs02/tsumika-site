@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="AI自動化で稼ぐラボ">
 <meta property="og:image" content="https://tsumika.net/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブログの自動公開を仕組み化して、実際に運用してみた記録", "description": "記事を書き溜めて自動で1本ずつ公開する仕組みを作り、実際に回してみて分かったこと。便利だった点と、任せる前に基準を決めておくべきだと感じた点を正直に。", "url": "https://tsumika.net/jido-kokai-unyo.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-06-14", "dateModified": "2026-11-14"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブログの自動公開を仕組み化して、実際に運用してみた記録", "description": "記事を書き溜めて自動で1本ずつ公開する仕組みを作り、実際に回してみて分かったこと。便利だった点と、任せる前に基準を決めておくべきだと感じた点を正直に。", "url": "https://tsumika.net/jido-kokai-unyo.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-06-14", "dateModified": "2026-12-20"}</script>
 
 </head>
 <body>
@@ -26,7 +26,7 @@
   <p class="tagline">Claude CodeでブログとAI自動化を実際に運用している記録</p>
 </header>
 <main>
-<time>2026-06-14</time> <time class="updated" datetime="2026-11-14">更新 2026-11-14</time>
+<time>2026-06-14</time> <time class="updated" datetime="2026-12-20">更新 2026-12-20</time>
 <h1>ブログの自動公開を仕組み化して、実際に運用してみた記録</h1>
 <p class="byline">執筆： <a href="./about.html">hybs02</a></p>
 <div class="tags"><a class="tag" href="./tag-ブログ運営.html">ブログ運営</a><a class="tag" href="./tag-自動化.html">自動化</a><a class="tag" href="./tag-実体験.html">実体験</a><a class="tag" href="./tag-仕組み化.html">仕組み化</a></div>
@@ -46,7 +46,7 @@
 <p>サイトの再生成、リンクの更新、公開作業。こういう「やれば終わるが間違えやすい」工程は、自動化したほうが速いし正確です。</p>
 <h2>任せてはいけないと感じた部分</h2>
 <h3>中身の質</h3>
-<p>ここが核心でした。公開を自動化すると、つい「書くこと自体も全部自動でいいのでは」と思いたくなる。でも、<strong>中身の良し悪しのチェックを飛ばすと、薄い記事が自動で世に出続ける</strong>ことになります。これは検索エンジンにも読者にも嫌われる、最悪の自動化です。</p>
+<p>公開を自動化すると、つい「書くこと自体も全部自動でいいのでは」と思いたくなる。でも、<strong>中身の良し悪しのチェックを飛ばすと、薄い記事が自動で世に出続ける</strong>ことになります。これは検索エンジンにも読者にも嫌われる、最悪の自動化です。</p>
 <p>なので、あえて<strong>「最終チェックを通った記事しか公開できない」関門</strong>を仕組みに入れました。チェック前の記事は、自動公開のラインに乗らない。自動化しても、品質の最終判断は決めた基準に通す——この線引きが、たぶん一番大事です。</p>
 <p>このブログでは今、その最終チェックも人の手から離れています。記事の補充は Claude Code の定期実行が行い、在庫に入れてよいかは、機械の検査と、書いた経緯を知らない別の AI の読み手が判定します。定期実行で書いた記事は、私が読まないまま公開されます。</p>
 <h2>実際に運用して分かった、設計の抜け</h2>
@@ -65,7 +65,7 @@
 </ul>
 <p>ポイントは、<strong>正常なときは何も出さず、異常なときだけ目立たせる</strong>ことです。毎回何か表示されると、人はすぐ読み飛ばすようになります。このうち「最後の公開から10日以上」は、在庫切れと故障を見分けられず、在庫があっても出続けるので、いまは外しています。代わりに「公開の処理が8日以上走っていない」で見ています。</p>
 <h2>回してみて思ったこと</h2>
-<p>自動化は「楽をするため」より「<strong>続けるため</strong>」の道具だと感じました。人間は飽きるし、忙しいと更新が止まる。仕組みは代わりに淡々と出してくれます。ただ、このブログはそれでも2回止まりました（<a href="./jidoka-tomatteita.html">1ヶ月</a>・<a href="./blog-88days-zaiko-gire.html">88日</a>）。出す所を自動にしても、出すものを補充する所が人のままだと止まります。</p>
+<p>自動化は「楽をするため」より「<strong>続けるため</strong>」の道具だと感じました。人間は飽きるし、忙しいと更新が止まる。仕組みは代わりに淡々と出してくれます。ただ、このブログはそれでも止まりました。7月に41日（<a href="./jidoka-tomatteita.html">1ヶ月止まっていた話</a>）、8〜10月に88日（<a href="./blog-88days-zaiko-gire.html">88日止まっていた話</a>）。補充を無人にした11月以降も、在庫切れや題材切れで公開が空振りしています（<a href="./mujin-hojuu-zaiko-zero.html">在庫が0本になった話</a>）。出す所を自動にしても、出す記事が無ければ止まりますし、私が手入れを溜めれば止まります。</p>
 <p>ただし、淡々と出せるからこそ、<strong>何を出すか</strong>の基準は厳しく持っておかないと、楽に薄いものを量産してしまう。便利さと引き換えに、質を守る基準が要る。その基準を決めるところは、自動化していません。</p>
 <h2>自動化していい作業、気をつける作業</h2>
 <p>今回の経験から、線引きがはっきりしてきました。</p>
@@ -78,7 +78,7 @@
 <li>中身の質チェックは最後の砦。今は人ではなく、決めた基準の関門が受け持つ</li>
 <li>自動化は「楽」より「継続」のための道具</li>
 </ul>
-<p>この仕組みが実際にどう成果に繋がるかは、これから記録していきます。収益化をどう考えているかは <a href="./why-not-rush-monetize.html">あえて収益化を急がなかった話</a> に書きました。</p>
+<p>半年で検索から来たのは3回、収益は0円でした（<a href="./hantoshi-kensaku-click-3.html">半年の答え合わせ</a>）。収益化をどう考えているかは <a href="./why-not-rush-monetize.html">あえて収益化を急がなかった話</a> に書きました。</p>
 <aside class="cta"><h3>このブログについて</h3><p>当サイトは「AIで自動更新するブログ」を実際に運営しながら、その記録を公開しています。仕組みの全工程は<a href="./ai-blog-build-log.html">構築の全記録</a>に、アクセスや収益の実数は<a href="./report.html">運営記録</a>にまとめています。</p></aside>
 <section class="newsletter">
 <h3>AI自動化の更新をメールで受け取る</h3>

@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="AI自動化で稼ぐラボ">
 <meta property="og:image" content="https://tsumika.net/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブログの記事補充を無人にしても在庫は0本に。自動更新が3回空振りした日付の表", "description": "記事の補充を Claude Code の定期実行に任せて4週間。11月16日に在庫が0本になり、19日に出た1本のあと、23日・26日・30日の公開は空振りしました。出た本数と入った本数を日付ごとに並べた表と、在庫0のまま回ると何が変わるかを書きます。", "url": "https://tsumika.net/mujin-hojuu-zaiko-zero.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-12-03", "dateModified": "2026-12-05"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブログの記事補充を無人にしても在庫は0本に。自動更新が3回空振りした日付の表", "description": "記事の補充を Claude Code の定期実行に任せて4週間。11月16日に在庫が0本になり、19日に出た1本のあと、23日・26日・30日の公開は空振りしました。出た本数と入った本数を日付ごとに並べた表と、在庫0のまま回ると何が変わるかを書きます。", "url": "https://tsumika.net/mujin-hojuu-zaiko-zero.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-12-03", "dateModified": "2026-12-20"}</script>
 
 </head>
 <body>
@@ -26,7 +26,7 @@
   <p class="tagline">Claude CodeでブログとAI自動化を実際に運用している記録</p>
 </header>
 <main>
-<time>2026-12-03</time> <time class="updated" datetime="2026-12-05">更新 2026-12-05</time>
+<time>2026-12-03</time> <time class="updated" datetime="2026-12-20">更新 2026-12-20</time>
 <h1>ブログの記事補充を無人にしても在庫は0本に。自動更新が3回空振りした日付の表</h1>
 <p class="byline">執筆： <a href="./about.html">hybs02</a></p>
 <div class="tags"><a class="tag" href="./tag-実体験.html">実体験</a><a class="tag" href="./tag-ブログ運営.html">ブログ運営</a><a class="tag" href="./tag-自動化.html">自動化</a><a class="tag" href="./tag-claude-code.html">Claude Code</a></div>
@@ -59,7 +59,7 @@
 <div class="table-wrap"><table><thead><tr><th>書いた回</th><th>出る日時</th><th>止められる時間</th></tr></thead><tbody><tr><td>水曜</td><td>翌日 木曜 7:00</td><td>1日足らず</td></tr><tr><td>土曜</td><td>2日後 月曜 7:00</td><td>2日足らず</td></tr></tbody></table></div>
 <p>止め方は前と同じで、在庫のファイルから推敲済みの印（reviewed: true）を外せば自動公開に乗りません。ただ、1日足らずのうちに報告を開かなければ、関門が見落とした記事はそのまま出ます。</p>
 <p>もう1つ変わるのは、1回の空振りがそのまま公開の空振りになることです。在庫が3本あれば、定期実行が1回関門で止まっても、1回動かなくても公開は続きます。0本だと、止まった回の次の公開日に出す記事がありません。11月23日・26日・30日は、まさにそれでした。公開の仕組みは「BACKLOG_EMPTY」と記録して正常に終わるので、<a href="./blog-88days-zaiko-gire.html">88日止まった時</a> と同じ止まり方になります。違うのは、今は定期実行が週2回この記録を読み、報告に「空振りする」と書いてくることです。</p>
-<h2>今の在庫と、見ること</h2>
+<h2>12月2日の在庫と、見ること</h2>
 <p>この記事は、11月21日に書いて関門で止まった下書きです。28日の土曜の回でも、2回目の読みで必須の指摘が残り、在庫に入りませんでした。12月2日の水曜の回が数字を今の値に直して関門に通し、在庫に入れています。足す前の在庫は0本で、この回に入ったのはこの1本です。上の表の0本の行のとおり、翌3日の木曜の朝7時に出ます。在庫に入ってから出るまで、約17時間です。</p>
 <p>この表から、見ておく所はこうです。</p>
 <div class="table-wrap"><table><thead><tr><th>見る所</th><th>中身</th></tr></thead><tbody><tr><td>公開できる在庫の本数</td><td>推敲済みの本数。0本か1本の間は、記事が出る前に報告を読まないと止める機会が無い</td></tr><tr><td>外す時の残り</td><td>記事を外す前に、外した後の本数と、空振りする最初の公開日を確かめる</td></tr><tr><td>定期実行が動いたか</td><td>報告が残っていない回は、書けなかったのではなく動いていないことがある。実行履歴で止まった理由を見る</td></tr></tbody></table></div>

@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="AI自動化で稼ぐラボ">
 <meta property="og:image" content="https://tsumika.net/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "アクセス解析がずっと0だった。原因は広告ブロックでした", "description": "自分でサイトを開いているのに解析画面のアクセス数が0のまま。原因を追ったら、よくある計測方法そのものの弱点にぶつかりました。対処までの記録です。", "url": "https://tsumika.net/access-kaiseki-zero.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-07-30", "dateModified": "2026-11-12"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "アクセス解析がずっと0だった。原因は広告ブロックでした", "description": "自分でサイトを開いているのに解析画面のアクセス数が0のまま。原因を追ったら、よくある計測方法そのものの弱点にぶつかりました。対処までの記録です。", "url": "https://tsumika.net/access-kaiseki-zero.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-07-30", "dateModified": "2026-12-20"}</script>
 
 </head>
 <body>
@@ -26,7 +26,7 @@
   <p class="tagline">Claude CodeでブログとAI自動化を実際に運用している記録</p>
 </header>
 <main>
-<time>2026-07-30</time> <time class="updated" datetime="2026-11-12">更新 2026-11-12</time>
+<time>2026-07-30</time> <time class="updated" datetime="2026-12-20">更新 2026-12-20</time>
 <h1>アクセス解析がずっと0だった。原因は広告ブロックでした</h1>
 <p class="byline">執筆： <a href="./about.html">hybs02</a></p>
 <div class="tags"><a class="tag" href="./tag-アクセス解析.html">アクセス解析</a><a class="tag" href="./tag-cloudflare.html">Cloudflare</a><a class="tag" href="./tag-実体験.html">実体験</a><a class="tag" href="./tag-ブログ運営.html">ブログ運営</a></div>
@@ -47,7 +47,7 @@
 <p>そして広告ブロッカーやプライバシー保護機能は、まさにこの手の報告を止めるためにあります。悪意はなく、仕様通りの動作です。</p>
 <p>厄介なのは、<strong>この取りこぼしが自分では見えない</strong>こと。「アクセスが少ないな」と思っている数字が、実はブロックされた分を丸ごと欠いているかもしれない。特にIT系やAI系の話題は、そういう機能を使っている読者の割合が高いと言われます。自分のサイトは、まさにその領域でした。</p>
 <h2>解決策：ブラウザに頼らず数える</h2>
-<p>考え方を変えました。ブラウザに報告させるのをやめて、<strong>サイトに届く手前の通り道で数える</strong>方式にしたんです。</p>
+<p>考え方を変えました。数字の元を、<strong>サイトに届く手前の通り道で数える</strong>方式にしたんです。ブラウザから報告させるタグも今は残してありますが、運営記録で使っている数字は、通り道で数えた方です。</p>
 <p>具体的には、サイトへのアクセスをいったん中継サービス（自分が使っているドメイン管理サービス）経由にして、そこを通った回数をそのまま記録してもらう形にしました。訪問者のブラウザが何をブロックしようと、<strong>そもそもサイトを見るには必ずそこを通る</strong>ので、数を取りこぼしません。</p>
 <p>切り替え後に確認したら、ちゃんとアクセスが記録されていました。</p>
 <p>ただし、この方式は人とボットを分けません。検索エンジンの巡回や機械的な取得も、人の閲覧と同じように数えます。このサイトでは、数の大半がボットでした。中身の分け方は <a href="./pv-fueta-nihon-1pct.html">記事ゼロでPVが増えた話</a> に書いています。</p>
