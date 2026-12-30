@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>.vbsをダブルクリックしても何も起きない。原因は日本語コメントと改行コード</title>
+<meta name="description" content="起動用の.vbsをダブルクリックしても、エラーも出ずに何も起きない。日本語のコメントの最後の字が改行を巻き込み、次の行が消えていました。39文字中22文字で起きた実測と直し方、.ps1の「終端記号がありません」、pythonwで起動した時だけ落ちる穴も書きます。">
+<link rel="canonical" href="https://tsumika.net/vbs-japanese-comment-lf.html">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="alternate" type="application/rss+xml" href="./feed.xml">
+<meta name="google-site-verification" content="ybmmLUp1AaJnhNIJNBfS7Xn7m5g3ztS8gtOPkI4Inzg">
+<meta property="og:type" content="article">
+<meta property="og:title" content=".vbsをダブルクリックしても何も起きない。原因は日本語コメントと改行コード">
+<meta property="og:description" content="起動用の.vbsをダブルクリックしても、エラーも出ずに何も起きない。日本語のコメントの最後の字が改行を巻き込み、次の行が消えていました。39文字中22文字で起きた実測と直し方、.ps1の「終端記号がありません」、pythonwで起動した時だけ落ちる穴も書きます。">
+<meta property="og:url" content="https://tsumika.net/vbs-japanese-comment-lf.html">
+<meta property="og:site_name" content="AI自動化で稼ぐラボ">
+<meta property="og:image" content="https://tsumika.net/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": ".vbsをダブルクリックしても何も起きない。原因は日本語コメントと改行コード", "description": "起動用の.vbsをダブルクリックしても、エラーも出ずに何も起きない。日本語のコメントの最後の字が改行を巻き込み、次の行が消えていました。39文字中22文字で起きた実測と直し方、.ps1の「終端記号がありません」、pythonwで起動した時だけ落ちる穴も書きます。", "url": "https://tsumika.net/vbs-japanese-comment-lf.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-12-31", "dateModified": "2026-12-31"}</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="./index.html">AI自動化で稼ぐラボ</a>
+  <p class="tagline">Claude CodeでブログとAI自動化を実際に運用している記録</p>
+</header>
+<main>
+<time>2026-12-31</time>
+<h1>.vbsをダブルクリックしても何も起きない。原因は日本語コメントと改行コード</h1>
+<p class="byline">執筆： <a href="./about.html">hybs02</a></p>
+<div class="tags"><a class="tag" href="./tag-実体験.html">実体験</a><a class="tag" href="./tag-windows.html">Windows</a><a class="tag" href="./tag-claude-code.html">Claude Code</a><span class="tag">文字化け</span></div>
+
+<p>起動用の <code>.vbs</code>（Windows に昔からある小さなスクリプト）をダブルクリックしても、何も起きない。エラーも出ない。Claude Code に作ってもらったファイルで、これを踏みました。測り直して分かった原因は、日本語のコメントと改行コードの組み合わせです。</p>
+<p>たとえば <code>&#x27; アプリを起動する</code> というコメントは、保存のしかたによっては、最後の「る」が改行を巻き込んで、次の行までコメントになります。コメントに書きそうな39文字を、AI がよく書き出す形（BOM なしの UTF-8・改行 LF）で1字ずつ試すと、22文字で同じことが起きました。BOM は、ファイルの先頭に付く文字コードの目印です。</p>
+<p>症状ごとの原因と直し方を、先にまとめておきます。</p>
+<div class="table-wrap"><table><thead><tr><th>症状</th><th>原因</th><th>直し方</th></tr></thead><tbody><tr><td><code>.vbs</code> をダブルクリックしても何も起きない。または「オブジェクトがありません」と出る</td><td>日本語のコメントの次の行が、コメントに飲み込まれて消えている</td><td>メモ帳で開いて「UTF-16 LE」で保存し直す</td></tr><tr><td><code>.ps1</code> で「文字列に終端記号 &quot; がありません」と出る</td><td>文字列の中の日本語が、閉じる <code>&quot;</code> を巻き込んで読まれている</td><td>メモ帳で「UTF-8（BOM 付き）」で保存し直す</td></tr><tr><td>端末からは動く Python が、<code>.vbs</code> や <code>pythonw</code> で起動した時だけ落ちる</td><td>表示の出力先（<code>sys.stdout</code>）が無い</td><td>プログラムの最初で出力先を用意する（最後の見出し）</td></tr></tbody></table></div>
+<p>上の2つは、AI やエディタが書き出したファイルをそのまま使っていて、中に日本語がある時に起きることがあります。直し方、仕組み、どの字で壊れるかを測った数字の順に書きます。</p>
+<h2>メモ帳で確かめて、保存し直す</h2>
+<p>Windows 11 のメモ帳は、右下に改行（<code>Windows (CRLF)</code> か <code>Unix (LF)</code>）と文字コード（<code>UTF-8</code> や <code>UTF-16 LE</code> など）を出します。改行の記録のしかたには2通りあって、Windows の標準は CRLF です。壊れる形のファイルを開くと、<code>Unix (LF)</code> と <code>UTF-8</code> が並びました。</p>
+<p><code>.vbs</code> はダブルクリックすると動いてしまうので、右クリックから「プログラムから開く」でメモ帳を選ぶか、先にメモ帳を開いて「ファイル」→「開く」で選びます（ファイルの種類は「すべてのファイル」にします）。</p>
+<p>直す時は、先にコピーを取ってから「ファイル」→「名前を付けて保存」を開き、下の「エンコード」を選んで保存します。</p>
+<div class="table-wrap"><table><thead><tr><th>種類</th><th>選ぶエンコード</th><th>避けるもの</th></tr></thead><tbody><tr><td><code>.vbs</code></td><td>UTF-16 LE（改行は LF のままでも動いた）</td><td>UTF-8（この記事の壊れる形）と、UTF-8（BOM 付き。1行目でエラー）</td></tr><tr><td><code>.ps1</code>（Windows PowerShell 5.1）</td><td>UTF-8（BOM 付き）</td><td>BOM なしの UTF-8</td></tr></tbody></table></div>
+<p><code>.vbs</code> は BOM 付きの UTF-8 を受け付けません。試すと「(1, 1) Microsoft VBScript コンパイル エラー: 文字が正しくありません。」で止まりました。</p>
+<p>コメントもメッセージもパスも、ファイル全体が英数字だけなら、どの文字コードで読まれても壊れません。ユーザー名などでパスに日本語が入る人は、保存のしかたを変えるほうにしてください。AI に作ってもらう時は「.vbs は UTF-16 LE、.ps1 は BOM 付き UTF-8 で保存して」と最初に書いておくのが手軽です。頼んだあとも、メモ帳の右下は一度見ておきます。</p>
+<h2>何が起きているのか</h2>
+<p>一言で言うと、改行が1個消えます。</p>
+<p><code>.vbs</code> を動かす Windows の仕組みは、BOM の無いファイルを、日本語版 Windows の古い文字コード（Shift_JIS の仲間の cp932）として読みます。</p>
+<p>一方、私の環境で Claude Code が書き出したファイルは「BOM なしの UTF-8」で、改行は「LF」でした。今どきのエディタやツールの多くも同じ形で書き出します。</p>
+<p>この2つが重なると、日本語の字によっては、UTF-8 の最後の1バイトが cp932 では「2バイト文字の1バイト目」に見えます。すると Windows は、直後の改行（LF）を2バイト目として読んでしまう。改行が消えるので、<strong>コメントの次の行がコメントの中に飲み込まれます</strong>。</p>
+<pre><code>
+&#x27; アプリを起動する
+WScript.Echo &quot;ok&quot;
+</code></pre>
+<p>正しく保存すると、ok と書かれた小さな窓が出ます。BOM なし UTF-8・LF で保存すると、何も出ません。2行目がまるごとコメント扱いになって、実行される行が1行も無いからです。文法の間違いではないので、エラーも出ません。</p>
+<h2>黙って終わる時と、エラーになる時がある</h2>
+<p>どうなるかは、飲み込まれた行しだいでした。起動用の <code>.vbs</code> には、たいてい道具を用意する行と、それを使う行があります。</p>
+<pre><code>
+&#x27; アプリを起動する
+Set sh = CreateObject(&quot;WScript.Shell&quot;)
+sh.CurrentDirectory = &quot;.&quot;
+</code></pre>
+<p>これを BOM なし UTF-8・LF で保存すると、2行目の <code>Set sh = ...</code> が消えます。3行目の <code>sh</code> には中身が無いので、「オブジェクトがありません。: &#x27;sh&#x27;」という実行時エラーになりました。エラーに出る行番号は2です。改行が1個消えているので、メモ帳で見る行より1つ小さく出ます。</p>
+<p>一方、アプリを立ち上げる行そのものが飲み込まれると、何も起きず、エラーも出ません。たとえば、こう1行で書いてある時です。</p>
+<pre><code>
+&#x27; アプリを起動する
+CreateObject(&quot;WScript.Shell&quot;).Run &quot;notepad.exe&quot;, 1, False
+</code></pre>
+<p>私が踏んだ時のメモには「無反応」とありますが、今使っている起動ファイルを同じ形で保存し直すと、エラーのほうになりました。当時の壊れたファイルは残っていないので、違いの理由は分かりません。</p>
+<p>同じ原因でも見え方が2通りあるので、エラーの文だけを追いかけると、コメントの改行にはなかなかたどり着けません。</p>
+<h2>39文字で試した結果</h2>
+<p>どの字で壊れるのかを測りました。「起動する画面表示します設定を…」のような、コメントに書きそうな言葉の39文字を1字ずつコメントにして、次の行が実行されるかを見ています。</p>
+<div class="table-wrap"><table><thead><tr><th>保存のしかた</th><th>壊れた字</th></tr></thead><tbody><tr><td>BOM なし UTF-8・改行 LF</td><td>39字中22字（56%）</td></tr><tr><td>BOM なし UTF-8・改行 CRLF</td><td>0字</td></tr><tr><td>UTF-16（BOM 付き）・改行 CRLF</td><td>0字</td></tr></tbody></table></div>
+<p>壊れたのは「動」「す」「る」「し」「定」「を」「フ」などです。あとから試した「。」と「、」も壊れました。コメントの終わりに来やすい字なので、日本語のコメントを書けばいずれ踏みます。ただしこれは1字だけのコメントで測った数字です。長い行では字の並び全体で決まるので、避ける字を覚えるより、保存のしかたを変えるほうが確実です。</p>
+<p>改行が CRLF だと0字だったのは、Windows の改行が2バイト（CR と LF）だからです。1バイト目が食われても、LF が残って行の区切りになります。ただ、これはコメントに日本語がある時の話です。文字列やパスに日本語がある <code>.vbs</code> を CRLF にしただけの形では測っていません。</p>
+<p>測ったのは Windows 11 Home（25H2）で、2026年10月30日と12月27日です。システムの文字コードは日本語の標準（932）で、「ベータ: ワールドワイド言語サポートで Unicode UTF-8 を使用」はオフです。この設定をオンにしている人は結果が変わるはずですが、試していません。</p>
+<h2>.ps1の「文字列に終端記号がありません」は、CRLFでも直らない</h2>
+<p>PowerShell のスクリプト（<code>.ps1</code>）も、Windows に最初から入っている Windows PowerShell 5.1 で動かすと同じ形で壊れます。ただし、日本語がコメントにあるか、文字列の中にあるかで結果が違いました。</p>
+<div class="table-wrap"><table><thead><tr><th>保存のしかた</th><th>コメントに日本語</th><th><code>Write-Output &quot;起動する&quot;</code></th></tr></thead><tbody><tr><td>BOM なし UTF-8・LF</td><td>次の行が消える</td><td>エラー</td></tr><tr><td>BOM なし UTF-8・CRLF</td><td>無事</td><td>エラー</td></tr><tr><td>BOM 付き UTF-8</td><td>無事</td><td>無事</td></tr></tbody></table></div>
+<p>文字列のほうのエラーは「文字列に終端記号 &quot; がありません。」です。<code>&quot;</code> はちゃんと書いてあるのに、直前の「る」の最後の1バイトとくっついて、別の1文字として読まれています。改行を CRLF にしても、これは直りません。<code>.ps1</code> は BOM 付きの UTF-8 にしておくのが安全です。</p>
+<p>コメントのほうは、もっと気づきにくい壊れ方をします。私が踏んだ時は、69行のスクリプトが61行に潰れて、引数の宣言（<code>param(...)</code>）が消えていました。エラーも出さずに動くのに、何を渡しても引数が効かない。</p>
+<p>PowerShell 7 は BOM なしのファイルを UTF-8 として読むので、この壊れ方はしないはずです（7 では試していません）。</p>
+<h2>PowerShellで確かめる・直す</h2>
+<p>PowerShell でも、確かめて直せます。まず確かめるほう。</p>
+<pre><code>
+$f = &quot;C:\path\to\launch.vbs&quot;
+$b = [IO.File]::ReadAllBytes($f)
+($b[0..2] | ForEach-Object { &#x27;{0:X2}&#x27; -f $_ }) -join &#x27; &#x27;
+[regex]::IsMatch([IO.File]::ReadAllText($f), &quot;(?&lt;!`r)`n&quot;)
+</code></pre>
+<p>1行目が <code>FF FE</code> で始まれば UTF-16 の BOM、<code>EF BB BF</code> なら UTF-8 の BOM、どちらでもなければ BOM なしです。2行目が <code>True</code> なら、LF だけの改行がどこかに残っています。「何が起きているのか」の例の壊れたファイルでは <code>27 20 E3</code> と <code>True</code> でした。</p>
+<p>これで、文字コードと改行を一度に UTF-16 と CRLF に書き直せます。</p>
+<pre><code>
+$f = &quot;C:\path\to\launch.vbs&quot;
+Copy-Item $f &quot;$f.bak&quot;
+$t = [IO.File]::ReadAllText($f, [Text.Encoding]::UTF8)
+[IO.File]::WriteAllText($f, ($t -replace &quot;`r?`n&quot;, &quot;`r`n&quot;), [Text.Encoding]::Unicode)
+</code></pre>
+<p>使っていいのは、メモ帳の右下が <code>UTF-8</code> のファイルだけです。<code>ANSI</code> と出るファイルにかけると、日本語が化けたまま上書きされます。壊れていたファイルにかけると、動くようになりました。直したあとの確かめでは <code>FF FE 27</code> と <code>False</code> が出ます。<code>.ps1</code> なら最後の <code>[Text.Encoding]::Unicode</code> を <code>(New-Object Text.UTF8Encoding($true))</code> に替えて、BOM 付きの UTF-8 にします。</p>
+<h2>調べる時は cscript で動かす</h2>
+<p>もうひとつ覚えておくと楽なのが、ダブルクリックではなく <code>cscript</code> で動かすことです。</p>
+<pre><code>
+cscript //nologo C:\path\to\launch.vbs
+</code></pre>
+<p>ダブルクリックだと小さな窓でしか知らせてくれないエラーが、行の番号つきで画面に文字で出ます。ただ、起動用の <code>.vbs</code> は正常に動いても何も表示しません。何も出ないだけでは、動いたのか、行ごと飲み込まれたのかは分からないので、その時は上の確かめ方でファイルの形を見ます。</p>
+<p><code>.vbs</code> は、これから別の理由で動かなくなることもあります。<a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-frequently-asked-questions/4581478" rel="noopener" target="_blank">Microsoft の説明</a>（2026年12月）では、2027年以降に出る Windows 11 では VBScript が最初からはオンになっていません。使うには「設定」→「システム」→「オプション機能」から足します。その先の版では、VBScript そのものを取り除く予定です。私も新しい道具では <code>.vbs</code> をやめて、ショートカットから直接立ち上げる形にしています。</p>
+<h2>もうひとつの「何も起きない」：pythonwではsys.stdoutがNoneになる</h2>
+<p>起動用ファイルの先で動かすのが Python なら、もうひとつ穴があります。黒い画面を出さない <code>pythonw.exe</code> は、起動のされ方によって <code>print</code> の出力先（<code>sys.stdout</code>）が <code>None</code> になります。<a href="https://docs.python.org/3/library/sys.html#sys.__stdin__" rel="noopener" target="_blank">Python の公式の説明</a>にも、pythonw で始めたアプリではそうなりうると書かれています。<code>sys.stdout</code> の中身をファイルに書き出すだけのプログラムを、起動のしかただけ変えて試しました（Python 3.14）。</p>
+<div class="table-wrap"><table><thead><tr><th>起動のしかた</th><th><code>sys.stdout</code></th></tr></thead><tbody><tr><td>Claude Code の端末から（出力を受け取る仕組みの中）</td><td>ふつうの出力先</td></tr><tr><td>新しく開いたコマンドプロンプトから</td><td><code>None</code></td></tr><tr><td><code>.vbs</code> から起動（ダブルクリックと同じ）</td><td><code>None</code></td></tr></tbody></table></div>
+<p>AI に試してもらうと動くのに、起動用ファイルから立ち上げた時だけ落ちる、の正体がこれです。最初は私も端末で試して、ふつうに動くと思い込みました。<code>None</code> のままで何が落ちるかも試しました。</p>
+<div class="table-wrap"><table><thead><tr><th>書き方</th><th><code>.vbs</code> から起動した時</th></tr></thead><tbody><tr><td><code>print(&quot;x&quot;)</code></td><td>何も出ないが、続きは動く</td></tr><tr><td><code>sys.stdout = io.TextIOWrapper(sys.stdout.buffer, ...)</code></td><td>落ちる（<code>AttributeError: &#x27;NoneType&#x27; object has no attribute &#x27;buffer&#x27;</code>）</td></tr><tr><td><code>sys.stdout.reconfigure(...)</code> を try で囲む</td><td>続きは動く</td></tr></tbody></table></div>
+<p>文字化け対策で出力先を作り直す書き方が、いちばん危ない。しかも pythonw なので、上のエラー文はどこにも表示されません。</p>
+<p>今は、プログラムの最初にこれを置いています。表示の出力は捨て、エラーは同じフォルダの <code>error.log</code> に残します。</p>
+<pre><code>
+import os, sys
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, &quot;w&quot;, encoding=&quot;utf-8&quot;)
+if sys.stderr is None:
+    sys.stderr = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), &quot;error.log&quot;), &quot;a&quot;, encoding=&quot;utf-8&quot;)
+</code></pre>
+<p><code>.vbs</code> から起動してわざと落とすと、<code>error.log</code> に落ちた行とエラー文が残りました。</p>
+<p>Windows で踏んだほかの穴は <a href="./windows-claude-code-setup.html">Windowsでブログと副業の道具を自動で回す3つの穴</a> に書いています。バッチファイル（<code>.cmd</code>）の改行コードと、定期実行の登録が消えていたことが重なって、自動公開が止まった話は <a href="./jidoka-tomatteita.html">1ヶ月まるごと止まっていた件</a> です。</p>
+<aside class="cta"><h3>このブログについて</h3><p>当サイトは「AIで自動更新するブログ」を実際に運営しながら、その記録を公開しています。仕組みの全工程は<a href="./ai-blog-build-log.html">構築の全記録</a>に、アクセスや収益の実数は<a href="./report.html">運営記録</a>にまとめています。</p></aside>
+<section class="newsletter">
+<h3>AI自動化の更新をメールで受け取る</h3>
+<p>新しい実体験記事を公開したらお知らせします。配信解除はいつでも。</p>
+<form action="https://buttondown.com/api/emails/embed-subscribe/tsumika-lab" method="post" target="_blank">
+<input type="email" name="email" placeholder="you@example.com" required>
+<button type="submit">登録する</button>
+</form></section>
+</main>
+<footer class="site-foot">
+  <nav class="foot-nav"><a href="./about.html">運営者情報</a> · <a href="./privacy.html">プライバシーポリシー</a> · <a href="./report.html">運営記録（アクセス・収益の実数）</a></nav>
+  <p>&copy; 2026 hybs02</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ead1242eae9c4eca99d9a0822bf49563"}'></script>
+</body>
+</html>
