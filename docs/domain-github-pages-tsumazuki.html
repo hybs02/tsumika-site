@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="AI自動化で稼ぐラボ">
 <meta property="og:image" content="https://tsumika.net/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "独自ドメインをGitHub Pagesに繋ぐまで、実際につまずいた3点と直し方", "description": "無料のGitHub Pagesに独自ドメインを繋ぐ作業で、自分が実際に止まった3つの場所と解決方法を、設定値レベルで具体的に残します。", "url": "https://tsumika.net/domain-github-pages-tsumazuki.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-06-03", "dateModified": "2026-11-12"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "独自ドメインをGitHub Pagesに繋ぐまで、実際につまずいた3点と直し方", "description": "無料のGitHub Pagesに独自ドメインを繋ぐ作業で、自分が実際に止まった3つの場所と解決方法を、設定値レベルで具体的に残します。", "url": "https://tsumika.net/domain-github-pages-tsumazuki.html", "author": {"@type": "Person", "name": "hybs02"}, "publisher": {"@type": "Organization", "name": "AI自動化で稼ぐラボ"}, "datePublished": "2026-06-03", "dateModified": "2026-12-30"}</script>
 
 </head>
 <body>
@@ -26,7 +26,7 @@
   <p class="tagline">Claude CodeでブログとAI自動化を実際に運用している記録</p>
 </header>
 <main>
-<time>2026-06-03</time> <time class="updated" datetime="2026-11-12">更新 2026-11-12</time>
+<time>2026-06-03</time> <time class="updated" datetime="2026-12-30">更新 2026-12-30</time>
 <h1>独自ドメインをGitHub Pagesに繋ぐまで、実際につまずいた3点と直し方</h1>
 <p class="byline">執筆： <a href="./about.html">hybs02</a></p>
 <div class="tags"><span class="tag">独自ドメイン</span><a class="tag" href="./tag-github-pages.html">GitHub Pages</a><span class="tag">DNS</span><span class="tag">HTTPS</span><a class="tag" href="./tag-実体験.html">実体験</a></div>
@@ -53,6 +53,7 @@
 <p>ここからはつまずきではなく、しばらく運用してから構成を変えた話です。</p>
 <p>アクセス解析を入れたのに数字が0のままで、原因を追うと<strong>広告ブロック機能が計測を遮断していた</strong>と分かりました。訪問者のブラウザに「見に来た」と報告させる方式では、ブラウザ側が拒否すればそれで終わりです。</p>
 <p>対処として、<strong>サイトへのアクセスを中継サービス経由に変え、通り道で数える方式</strong>に切り替えました。やったことは、つまずき2で灰色（DNS only）にした雲を、オレンジ（Proxy）に切り替えることです。オレンジにすると、サイトへのアクセスが Cloudflare を通るようになり、そこで数えられます。訪問者が何をブロックしようと、サイトを見るには必ずそこを通るので、取りこぼしません。その代わり、人もボットも同じように数えます（<a href="./pv-fueta-nihon-1pct.html">記事ゼロでPVが増えた話</a>）。</p>
+<p>この時、<code>www</code> の行だけ灰色のまま残すと、<code>https://www.</code> で来た人に証明書の警告が出ます。私は12月に気づいて、www の行もオレンジに変えました（<a href="./sakuin-21hon-touroku.html">索引を確かめた記事</a>）。</p>
 <p>ここで重要なのが順番でした。中継を有効にする前に、<strong>暗号化通信（HTTPS）の設定を「Full」相当にしておく必要がある</strong>。ここを間違えると、転送が延々と繰り返されてサイトが表示できなくなります。私は先に設定を確認してから切り替えたので、無事でした。</p>
 <p>最初から計測の方法を決めておけば、0のまま悩む時間は避けられました。<strong>計測方法は、ドメインを繋ぐ段階で決めておくほうがいい</strong>というのが教訓です。</p>
 <h2>どれくらい時間がかかるのか</h2>
